@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assessoria de Marketing Gastronômico | Marketing para Restaurantes</title>
+<meta name="description" content="Assessoria de marketing completa para restaurantes: tráfego pago, comercial, automação e IA. Decisões baseadas em dados, não em achismo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F4EFE3;
+    --cream-2:#EDE6D6;
+    --wine-950:#170505;
+    --wine-900:#2A0808;
+    --wine-800:#3B0B0B;
+    --wine-700:#54100F;
+    --orange:#E9792E;
+    --orange-2:#F3A85C;
+    --ink:#2B0A0A;
+    --white:#FBF8F1;
+    --line:rgba(43,10,10,0.14);
+    --line-dark:rgba(255,255,255,0.14);
+    --shadow:0 20px 50px -20px rgba(43,10,10,0.35);
+    --ease:cubic-bezier(.16,.8,.3,1);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    letter-spacing:-0.01em;
+    line-height:1.05;
+    margin:0;
+  }
+  p{margin:0;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px;}
+  section{position:relative;}
+  ::selection{background:var(--orange);color:var(--white);}
+  :focus-visible{outline:3px solid var(--orange);outline-offset:3px;}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--orange);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:20px;height:1px;
+    background:var(--orange);
+    display:inline-block;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:15px 26px;
+    border-radius:100px;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:15px;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .35s var(--ease), background .25s ease, color .25s ease, border-color .25s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--orange);color:var(--white);}
+  .btn-primary:hover{background:var(--orange-2);}
+  .btn-ghost{border-color:rgba(251,248,241,0.35);color:var(--white);}
+  .btn-ghost:hover{border-color:var(--white);background:rgba(255,255,255,0.06);}
+  .btn-dark{border-color:var(--ink);color:var(--ink);}
+  .btn-dark:hover{background:var(--ink);color:var(--white);}
+
+  /* ---------- NAV ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(244,239,227,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:.02em;
+  }
+  .brand .badge{
+    width:20px;height:20px;border-radius:50%;
+    background:linear-gradient(145deg,#6b9b52,#3f6b30);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:11px;flex:none;
+  }
+  .brand .handle{
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:500;font-size:12px;color:var(--wine-700);
+    display:block;letter-spacing:0;
+  }
+  nav.links{display:flex;gap:32px;align-items:center;}
+  nav.links a{
+    font-size:14px;font-weight:500;color:var(--wine-800);
+    position:relative;padding:4px 0;
+  }
+  nav.links a::after{
+    content:"";position:absolute;left:0;bottom:0;
+    width:0;height:1px;background:var(--orange);
+    transition:width .3s var(--ease);
+  }
+  nav.links a:hover::after{width:100%;}
+  .nav-cta{display:flex;align-items:center;gap:18px;}
+  .nav-toggle{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:radial-gradient(120% 140% at 14% -10%, #4a1310 0%, var(--wine-900) 45%, var(--wine-950) 100%);
+    color:var(--white);
+    padding:88px 0 0;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    gap:40px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2rem,3.6vw,2.9rem);
+    margin:22px 0 22px;
+    max-width:20ch;
+  }
+  .hero h1 em{
+    font-style:normal;color:var(--orange-2);
+  }
+  .hero p.lead{
+    font-size:17px;
+    max-width:48ch;
+    color:rgba(251,248,241,0.78);
+    margin-bottom:34px;
+  }
+  .hero-copy p.lead{margin-bottom:16px;}
+  .hero-copy p.lead:last-of-type{margin-bottom:34px;}
+  .hero-list{
+    list-style:none;
+    margin:6px 0 24px;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    max-width:48ch;
+  }
+  .hero-list li{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    font-size:15px;
+    color:rgba(251,248,241,0.85);
+  }
+  .hero-list li::before{
+    content:"✓";
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:600;
+    color:var(--orange-2);
+    flex:none;
+    margin-top:1px;
+  }
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:46px;}
+
+  /* orbit diagram */
+  .orbit-stage{
+    position:relative;
+    width:100%;
+    max-width:440px;
+    aspect-ratio:1/1;
+    margin:0 auto;
+  }
+  .orbit-ring{
+    position:absolute;inset:0;
+    border-radius:50%;
+    border:1px solid rgba(233,121,46,0.55);
+    animation:spin 46s linear infinite;
+  }
+  .orbit-ring::before{
+    content:"";position:absolute;inset:-1px;border-radius:50%;
+    background:conic-gradient(from 0deg, rgba(233,121,46,0.0), rgba(233,121,46,0.5), rgba(233,121,46,0.0) 30%);
+    opacity:.5;
+    -webkit-mask:radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+    mask:radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  }
+  .orbit-core{
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .orbit-core span{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;font-size:22px;
+    letter-spacing:-0.01em;
+    background:rgba(255,255,255,0.04);
+    border:1px solid var(--line-dark);
+    border-radius:50%;
+    width:132px;height:132px;
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;
+  }
+  .orbit-node{
+    position:absolute;top:50%;left:50%;
+    width:0;height:0;
+    animation:spin 46s linear infinite;
+  }
+  .orbit-node .label{
+    position:absolute;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;font-weight:600;
+    letter-spacing:.06em;text-transform:uppercase;
+    color:var(--white);
+    background:var(--wine-900);
+    border:1px solid rgba(233,121,46,0.45);
+    padding:7px 12px;border-radius:100px;
+    white-space:nowrap;
+    transform:translate(-50%,-50%);
+    animation:counter-spin 46s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @keyframes counter-spin{to{transform:translate(-50%,-50%) rotate(-360deg);}}
+
+  .hero-stats{
+    border-top:1px solid var(--line-dark);
+    padding:26px 0 30px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+  }
+  .hero-stats div{padding:0 22px;border-left:1px solid var(--line-dark);}
+  .hero-stats div:first-child{border-left:none;padding-left:0;}
+  .hero-stats .num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:clamp(1.1rem,2.1vw,1.5rem);
+    font-weight:600;color:var(--orange-2);
+    display:block;margin-bottom:4px;
+  }
+  .hero-stats .cap{font-size:12.5px;color:rgba(251,248,241,0.62);}
+
+  /* ---------- SECTION HEADS ---------- */
+  .section-head{max-width:640px;margin-bottom:52px;}
+  .section-head h2{font-size:clamp(1.7rem,3vw,2.4rem);margin-top:16px;}
+  .section-pad{padding:96px 0;}
+  .on-dark{background:var(--wine-900);color:var(--white);}
+  .on-dark .section-head p{color:rgba(251,248,241,0.72);}
+
+  /* ---------- DIAGNOSTIC ---------- */
+  .diag{background:var(--cream-2);}
+  .diag-body{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start;}
+  .diag h2{font-size:clamp(1.6rem,2.8vw,2.2rem);max-width:12ch;}
+  .diag .lead{margin-top:18px;color:var(--wine-800);max-width:38ch;}
+  .tagcloud{display:flex;flex-wrap:wrap;gap:10px;}
+  .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13.5px;font-weight:500;
+    padding:10px 16px;border-radius:9px;
+    background:var(--white);
+    border:1px solid var(--line);
+    color:var(--wine-800);
+  }
+  .diag-note{
+    margin-top:26px;
+    background:var(--wine-800);
+    color:var(--white);
+    padding:22px 24px;
+    border-radius:12px;
+    font-size:15px;
+    max-width:46ch;
+  }
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+  }
+  .service{
+    background:var(--white);
+    padding:34px 30px;
+    min-height:250px;
+    display:flex;flex-direction:column;
+    transition:background .3s ease;
+  }
+  .service:hover{background:var(--cream);}
+  .service .idx{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;color:var(--orange);
+    margin-bottom:20px;
+  }
+  .service h3{font-size:1.15rem;margin-bottom:10px;}
+  .service p{font-size:14.5px;color:var(--wine-800);opacity:.85;}
+  .service.wide{grid-column:span 1;}
+
+  /* ---------- ECOSYSTEM STRIP ---------- */
+  .flow{
+    display:flex;align-items:center;justify-content:center;
+    flex-wrap:wrap;gap:0;
+    margin-top:52px;
+  }
+  .flow-step{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;font-size:15px;
+    padding:14px 20px;border-radius:100px;
+    border:1px solid rgba(233,121,46,0.45);
+    color:var(--white);
+    background:rgba(255,255,255,0.03);
+  }
+  .flow-arrow{
+    padding:0 14px;color:var(--orange-2);font-size:18px;
+  }
+
+  /* ---------- RESULTS ---------- */
+  .results-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+  }
+  .result-card{
+    background:var(--wine-950);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:14px;
+    overflow:hidden;
+  }
+  .result-top{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 22px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .result-top .dot-row span{
+    display:inline-block;width:8px;height:8px;border-radius:50%;
+    margin-right:5px;
+  }
+  .dot-row span:nth-child(1){background:#e0625b;}
+  .dot-row span:nth-child(2){background:#e6b45c;}
+  .dot-row span:nth-child(3){background:#6fae66;}
+  .result-title{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;color:rgba(251,248,241,0.55);
+  }
+  .result-body{padding:24px 22px 26px;}
+  .result-body .headline{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:1.05rem;font-weight:600;color:var(--white);
+    margin-bottom:18px;
+  }
+  .metric-row{
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  }
+  .metric{
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:10px;padding:12px 14px;
+  }
+  .metric .v{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:1.05rem;font-weight:600;color:var(--orange-2);
+    display:block;
+  }
+  .metric .k{font-size:11.5px;color:rgba(251,248,241,0.55);}
+  .result-tag{
+    display:inline-block;margin-top:16px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;padding:5px 10px;border-radius:6px;
+    background:rgba(233,121,46,0.15);color:var(--orange-2);
+    border:1px solid rgba(233,121,46,0.3);
+  }
+
+  /* ---------- QUOTE / DIFERENCIAL ---------- */
+  .quote-section{padding:110px 0;}
+  .quote-wrap{max-width:760px;margin:0 auto;text-align:center;}
+  .quote-wrap p.big{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(1.4rem,3vw,2rem);
+    font-weight:600;
+    color:var(--wine-900);
+    line-height:1.3;
+  }
+  .quote-wrap .attribution{
+    margin-top:26px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;color:var(--wine-700);
+  }
+
+  /* ---------- CTA ---------- */
+  .cta{
+    background:linear-gradient(160deg, var(--wine-900), var(--wine-950));
+    color:var(--white);
+    padding:110px 0;
+    text-align:center;
+  }
+  .cta h2{font-size:clamp(2rem,4vw,2.9rem);max-width:16ch;margin:18px auto 20px;}
+  .cta p{max-width:48ch;margin:0 auto 38px;color:rgba(251,248,241,0.75);font-size:16px;}
+  .cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--wine-950);
+    color:rgba(251,248,241,0.6);
+    padding:44px 0 30px;
+    font-size:13.5px;
+  }
+  .foot-row{
+    display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:16px;
+    border-top:1px solid rgba(255,255,255,0.08);
+    padding-top:24px;
+  }
+  .foot-links{display:flex;gap:22px;}
+  .foot-links a:hover{color:var(--orange-2);}
+  footer .top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:24px;margin-bottom:36px;}
+  footer .top .brand{color:var(--white);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    nav.links{display:none;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-stats{grid-template-columns:repeat(2,1fr);row-gap:20px;}
+    .hero-stats div:nth-child(3){border-left:none;padding-left:0;}
+    .diag-body{grid-template-columns:1fr;}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .results-grid{grid-template-columns:1fr;}
+    .metric-row{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:560px){
+    .services-grid{grid-template-columns:1fr;}
+    .orbit-stage{max-width:300px;}
+    .orbit-node .label{font-size:10.5px;padding:6px 9px;}
+    .orbit-core span{width:100px;height:100px;font-size:16px;}
+    .section-pad{padding:64px 0;}
+    .hero{padding-top:26px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .orbit-ring, .orbit-node, .orbit-node .label{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav wrap">
+    <div class="brand">
+      <span>ASSESSORIA DE MARKETING GASTRONÔMICO</span>
+    </div>
+    <nav class="links">
+      <a href="#servicos">Serviços</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#diferencial">Diferencial</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-dark" href="#contato">Fale comigo</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Tráfego · Comercial · Automação · IA</span>
+        <h1>Nossa Assessoria cuida de toda a estratégia para fazer seu restaurante ou delivery <em>vender mais.</em></h1>
+        <div class="hero-copy">
+          <p class="lead">Unimos Tráfego Pago + Estratégia Comercial + Automação + Inteligência Artificial para colocar sua operação em um processo constante de aquisição e conversão de clientes.</p>
+          <p class="lead">Você cuida da operação. A gente trabalha para colocar mais clientes na sua porta.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contato">Quero crescer</a>
+          <a class="btn btn-ghost" href="#resultados">Ver resultados reais</a>
+        </div>
+      </div>
+      <div class="orbit-stage" aria-hidden="true">
+        <div class="orbit-ring"></div>
+        <div class="orbit-core"><span>Estratégia</span></div>
+        <div class="orbit-node" style="transform:rotate(0deg)"><span class="label" style="transform:translate(-50%,-50%) translateY(-190px)">Tráfego</span></div>
+        <div class="orbit-node" style="transform:rotate(72deg)"><span class="label" style="transform:translate(-50%,-50%) translateY(-190px) rotate(-72deg)">Leads</span></div>
+        <div class="orbit-node" style="transform:rotate(144deg)"><span class="label" style="transform:translate(-50%,-50%) translateY(-190px) rotate(-144deg)">Comercial</span></div>
+        <div class="orbit-node" style="transform:rotate(216deg)"><span class="label" style="transform:translate(-50%,-50%) translateY(-190px) rotate(-216deg)">Automação + IA</span></div>
+        <div class="orbit-node" style="transform:rotate(288deg)"><span class="label" style="transform:translate(-50%,-50%) translateY(-190px) rotate(-288deg)">Conteúdo</span></div>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <span class="num">15,38x</span>
+        <span class="cap">retorno sobre investimento (ROAS)</span>
+      </div>
+      <div>
+        <span class="num">R$ 501.930,61</span>
+        <span class="cap">em vendas, mês de julho, cliente salão</span>
+      </div>
+      <div>
+        <span class="num">R$ 340.196,51</span>
+        <span class="cap">faturado por um restaurante japonês em 1 mês</span>
+      </div>
+      <div>
+        <span class="num">R$ 4.730,16</span>
+        <span class="cap">investido para gerar o resultado acima</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="diag section-pad" id="sobre">
+  <div class="wrap diag-body">
+    <div>
+      <span class="eyebrow">Como eu trabalho</span>
+      <h2>Antes de criar qualquer campanha, eu quero entender o seu negócio.</h2>
+      <p class="lead">Nada de estratégia genérica copiada de outro restaurante. Cada negócio tem uma realidade, e é dela que parte o plano.</p>
+      <div class="diag-note">A partir dessa análise, construo uma estratégia pensada para a realidade do seu restaurante.</div>
+    </div>
+    <div>
+      <div class="tagcloud">
+        <span class="tag">Público</span>
+        <span class="tag">Produtos</span>
+        <span class="tag">Ticket médio</span>
+        <span class="tag">Região</span>
+        <span class="tag">Concorrência</span>
+        <span class="tag">Posicionamento</span>
+        <span class="tag">Objetivos</span>
+        <span class="tag">Oportunidades</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad" id="servicos">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">O que eu entrego</span>
+      <h2>Uma assessoria completa para transformar marketing em vendas.</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service">
+        <span class="idx">01 · Tráfego</span>
+        <h3>Gestão de tráfego pago</h3>
+        <p>Coloco seu restaurante na frente das pessoas certas, na região certa, com a estratégia certa, para atrair clientes, aumentar pedidos e gerar reservas.</p>
+      </div>
+      <div class="service">
+        <span class="idx">02 · Comercial</span>
+        <h3>CRM &amp; organização comercial</h3>
+        <p>Seu cliente não pode ficar perdido no meio das conversas do WhatsApp. Estruturo lead, atendimento, negociação e follow-up até a venda.</p>
+      </div>
+      <div class="service">
+        <span class="idx">03 · Automação</span>
+        <h3>Automação &amp; inteligência artificial</h3>
+        <p>Atendimento inicial, qualificação de leads e tarefas repetitivas rodando no automático, enquanto sua equipe cuida do relacionamento.</p>
+      </div>
+      <div class="service">
+        <span class="idx">04 · Conteúdo</span>
+        <h3>Roteiros &amp; criativos</h3>
+        <p>Ideias e roteiros pensados para chamar atenção, despertar desejo, gerar interesse e incentivar a compra, porque conteúdo precisa ajudar a vender.</p>
+      </div>
+      <div class="service">
+        <span class="idx">05 · Dados</span>
+        <h3>Análise e otimização</h3>
+        <p>Acompanho os indicadores que importam: o que está funcionando, onde estamos perdendo dinheiro e quais oportunidades vale explorar.</p>
+      </div>
+      <div class="service">
+        <span class="idx">06 · Processo</span>
+        <h3>Estratégia comercial</h3>
+        <p>Gerar interessados é só uma parte. Eu olho também para o que acontece depois que o cliente chega, porque lead mal atendido é oportunidade perdida.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="on-dark section-pad">
+  <div class="wrap" style="text-align:center;">
+    <div class="section-head" style="margin:0 auto;">
+      <span class="eyebrow">Ecossistema</span>
+      <h2>Porque o marketing não termina quando o cliente clica no anúncio.</h2>
+      <p style="margin-top:14px;">É o processo inteiro que precisa funcionar, do primeiro clique até a mesa ocupada.</p>
+    </div>
+    <div class="flow">
+      <span class="flow-step">Tráfego</span><span class="flow-arrow">→</span>
+      <span class="flow-step">Leads</span><span class="flow-arrow">→</span>
+      <span class="flow-step">Comercial</span><span class="flow-arrow">→</span>
+      <span class="flow-step">Automação + IA</span><span class="flow-arrow">→</span>
+      <span class="flow-step">Conteúdo</span>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad" id="resultados">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Resultados reais de clientes</span>
+      <h2>Números tirados direto do gerenciador de anúncios.</h2>
+    </div>
+    <div class="results-grid">
+
+      <div class="result-card">
+        <div class="result-top">
+          <span class="dot-row"><span></span><span></span><span></span></span>
+          <span class="result-title">delivery de pizza · abril/2026</span>
+        </div>
+        <div class="result-body">
+          <p class="headline">395 compras direto no cardápio digital, sem depender de app de entrega.</p>
+          <div class="metric-row">
+            <div class="metric"><span class="v">R$ 4.892,95</span><span class="k">investido</span></div>
+            <div class="metric"><span class="v">R$ 49.833,52</span><span class="k">em vendas</span></div>
+          </div>
+          <span class="result-tag">cardápio próprio, sem taxa de marketplace</span>
+        </div>
+      </div>
+
+      <div class="result-card">
+        <div class="result-top">
+          <span class="dot-row"><span></span><span></span><span></span></span>
+          <span class="result-title">delivery de pizza · fim de semana</span>
+        </div>
+        <div class="result-body">
+          <p class="headline">Final de semana forte: 55 compras em apenas 3 dias.</p>
+          <div class="metric-row">
+            <div class="metric"><span class="v">R$ 692,96</span><span class="k">investido</span></div>
+            <div class="metric"><span class="v">R$ 8.079,76</span><span class="k">em vendas</span></div>
+          </div>
+          <span class="result-tag">ROAS 11,66x</span>
+        </div>
+      </div>
+
+      <div class="result-card">
+        <div class="result-top">
+          <span class="dot-row"><span></span><span></span><span></span></span>
+          <span class="result-title">restaurante japonês · abril/2026</span>
+        </div>
+        <div class="result-body">
+          <p class="headline">868 oportunidades de reserva geradas no mês.</p>
+          <div class="metric-row">
+            <div class="metric"><span class="v">R$ 4.730,16</span><span class="k">investido</span></div>
+            <div class="metric"><span class="v">R$ 340.196,51</span><span class="k">faturados</span></div>
+          </div>
+          <span class="result-tag">almoço + jantar</span>
+        </div>
+      </div>
+
+      <div class="result-card">
+        <div class="result-top">
+          <span class="dot-row"><span></span><span></span><span></span></span>
+          <span class="result-title">salão · julho/2026</span>
+        </div>
+        <div class="result-body">
+          <p class="headline">Mais clientes, mais faturamento, estratégia que funciona.</p>
+          <div class="metric-row">
+            <div class="metric"><span class="v">R$ 501.930,61</span><span class="k">vendas no mês</span></div>
+            <div class="metric"><span class="v">R$ 370.649,57</span><span class="k">só no jantar</span></div>
+          </div>
+          <span class="result-tag">1ª e 2ª quinzena em alta</span>
+        </div>
+      </div>
+
+      <div class="result-card">
+        <div class="result-top">
+          <span class="dot-row"><span></span><span></span><span></span></span>
+          <span class="result-title">delivery · relatório semanal</span>
+        </div>
+        <div class="result-body">
+          <p class="headline">114 vendas em uma semana, custo por venda de R$ 8,56.</p>
+          <div class="metric-row">
+            <div class="metric"><span class="v">R$ 976,26</span><span class="k">investido</span></div>
+            <div class="metric"><span class="v">R$ 13.316,09</span><span class="k">em vendas</span></div>
+          </div>
+          <span class="result-tag">ROAS 13,64x</span>
+        </div>
+      </div>
+
+      <div class="result-card">
+        <div class="result-top">
+          <span class="dot-row"><span></span><span></span><span></span></span>
+          <span class="result-title">delivery · melhor retorno</span>
+        </div>
+        <div class="result-body">
+          <p class="headline">Retorno 15,38x maior que o valor investido.</p>
+          <div class="metric-row">
+            <div class="metric"><span class="v">R$ 5.175,27</span><span class="k">investido</span></div>
+            <div class="metric"><span class="v">R$ 79.587,86</span><span class="k">em vendas</span></div>
+          </div>
+          <span class="result-tag">653 compras no período</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="quote-section diag" id="diferencial">
+  <div class="wrap quote-wrap">
+    <span class="eyebrow">Meu diferencial</span>
+    <p class="big" style="margin-top:18px;">"Eu não acredito em pegar a estratégia de um restaurante e simplesmente aplicar em outro. Minha assessoria é próxima, estratégica e personalizada."</p>
+    <p class="attribution">Assessoria de Marketing Gastronômico</p>
+  </div>
+</section>
+
+<section class="cta" id="contato">
+  <div class="wrap">
+    <span class="eyebrow">Vamos conversar</span>
+    <h2>Vamos olhar para o seu restaurante?</h2>
+    <p>Se você sente que existe espaço para crescer, mas não sabe exatamente onde começar, chama no WhatsApp. Eu quero conhecer o seu negócio e entender quais oportunidades podemos construir juntos.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="https://wa.me/message/JDPVEPONIAHUI1" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      <!-- TODO: troque pelo seu @ real do Instagram -->
+      <a class="btn btn-ghost" href="https://instagram.com/iass_fernandess" target="_blank" rel="noopener">Ver Instagram</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <span>ASSESSORIA DE MARKETING GASTRONÔMICO</span>
+      </div>
+      <div class="foot-links">
+        <a href="#servicos">Serviços</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#diferencial">Diferencial</a>
+        <a href="#contato">Contato</a>
+      </div>
+    </div>
+    <div class="foot-row">
+      <span>© <span id="year"></span> Assessoria de Marketing Gastronômico. Tráfego · Comercial · Automação · IA.</span>
+      <span>Decisões baseadas em dados, não em achismo.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
